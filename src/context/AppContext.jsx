@@ -102,7 +102,12 @@ export function AppProvider({ children }) {
   }
 
   function getContasMes(mes, ano) {
-    const saidas = data.saidas.filter(s => s.mes === mes && s.ano === ano)
+    const mesAtualNum = ano * 12 + mes
+    const saidas = data.saidas.filter(s => {
+      const saidaInicioNum = s.ano * 12 + s.mes
+      if (s.tipo === 'Fixo') return saidaInicioNum <= mesAtualNum
+      return s.mes === mes && s.ano === ano
+    })
     const parcelasMes = data.parcelas.filter(p => {
       const inicio = new Date(p.dataInicio + 'T00:00:00')
       const mesInicio = inicio.getMonth() + 1
@@ -139,7 +144,12 @@ export function AppProvider({ children }) {
     const entradasAvulsas = data.entradas.filter(e => e.mes === mes && e.ano === ano)
     const entradasRecorrentes = (data.recorrentes || []).map(r => ({ ...r, recorrente: true }))
     const entradas = [...entradasAvulsas, ...entradasRecorrentes]
-    const saidas = data.saidas.filter(s => s.mes === mes && s.ano === ano)
+    const mesAtualNum = ano * 12 + mes
+    const saidas = data.saidas.filter(s => {
+      const saidaInicioNum = s.ano * 12 + s.mes
+      if (s.tipo === 'Fixo') return saidaInicioNum <= mesAtualNum
+      return s.mes === mes && s.ano === ano
+    })
     const parcelasMes = data.parcelas.filter(p => {
       const inicio = new Date(p.dataInicio + 'T00:00:00')
       const mesInicio = inicio.getMonth() + 1
