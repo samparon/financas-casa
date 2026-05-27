@@ -10,7 +10,7 @@ function fmt(valor) {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
-const vazio = { descricao: '', categoria: 'Contas fixas', tipo: 'Fixo', valor: '', mes: new Date().getMonth() + 1, ano: new Date().getFullYear(), observacoes: '' }
+const vazio = { descricao: '', categoria: 'Contas fixas', tipo: 'Fixo', valor: '', diaVencimento: '', mes: new Date().getMonth() + 1, ano: new Date().getFullYear(), observacoes: '' }
 
 export default function Saidas() {
   const { data, salvarSaida, excluirSaida } = useApp()
@@ -65,6 +65,7 @@ export default function Saidas() {
             {TIPOS.map(t => <option key={t}>{t}</option>)}
           </select>
           <input type="number" className="border rounded px-3 py-2 text-sm" placeholder="Valor *" value={form.valor} onChange={e => set('valor', e.target.value)} />
+          <input type="number" min="1" max="31" className="border rounded px-3 py-2 text-sm" placeholder="Dia vencimento (ex: 10)" value={form.diaVencimento} onChange={e => set('diaVencimento', e.target.value)} />
           <select className="border rounded px-3 py-2 text-sm" value={form.mes} onChange={e => set('mes', e.target.value)}>
             {MESES.map((m, i) => <option key={i} value={i + 1}>{m}</option>)}
           </select>
